@@ -50,6 +50,7 @@ The core business flow has two main tracks:
 | Containerisation | Docker                                |
 | Build Tool       | Maven                                 |
  | Messaging       | Kafka                                 |
+| Monitoring       | Prometheus, Grafana                   |
 
 ---
 
@@ -297,5 +298,4 @@ Full list of API endpoints:
 ## Future Improvements
 
 - **Frontend** — React/Next.js client implementing the user flows designed during planning
-- **Integration test suite** — Full `@SpringBootTest` coverage for the payment and webhook flows
 - **Admin dashboard metrics** — Tickets sold per event, application conversion rate, revenue summary

@@ -62,7 +62,8 @@ public class SecurityConfig {
             "/events/**",
             "/error",
             "/tickets/guest-checkout",
-            "/webhooks/stripe"
+            "/webhooks/stripe",
+            "/actuator/prometheus"
     };
 
     public static final String[] SWAGGER_ENDPOINTS = {
