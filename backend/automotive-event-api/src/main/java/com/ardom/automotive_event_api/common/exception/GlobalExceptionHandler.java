@@ -14,6 +14,7 @@ import com.ardom.automotive_event_api.storage.exception.UnsupportedFiletypeExcep
 import com.ardom.automotive_event_api.ticket.exception.TicketNotFoundException;
 import com.ardom.automotive_event_api.user.exception.UserNotFoundException;
 import com.stripe.exception.StripeException;
+import io.jsonwebtoken.ExpiredJwtException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,6 +54,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ErrorResponse> handeInvalidCredentialsException(InvalidCredentialsException e) {
         return buildResponse(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(ExpiredJwtException.class)
+    public ResponseEntity<ErrorResponse> handleExpiredJWTException(ExpiredJwtException e) {
+        return buildResponse(HttpStatus.UNAUTHORIZED, e.getMessage());
     }
 
     @ExceptionHandler(InvalidRefreshTokenException.class)
@@ -176,7 +182,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(FileTooBigException.class)
-    public ResponseEntity<ErrorResponse> handleFileTooLargeException(FileTooBigException e){
+    public ResponseEntity<ErrorResponse> handleFileTooLargeException(FileTooBigException e) {
         return buildResponse(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 

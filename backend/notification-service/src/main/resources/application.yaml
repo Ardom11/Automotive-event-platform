@@ -22,6 +22,13 @@ spring:
           auth: true
           starttls:
             enable: true
+server:
+  port: 8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
 ---
 spring:
   config:

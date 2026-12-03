@@ -60,6 +60,11 @@ aws:
     bucket-name: ${AWS_S3_BUCKET_NAME}
     region: ${AWS_S3_REGION}
     presigned-url-expiration-minutes: 5
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
 ---
 spring:
   config:
